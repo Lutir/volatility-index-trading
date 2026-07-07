@@ -1,0 +1,38 @@
+ROLLING_WINDOW = 240
+
+SD_EXIT_THRESHOLD = 1.0
+SD_REENTRY_THRESHOLD = 2.0
+
+VIX_LOW = 15
+VIX_MODERATE = 20
+VIX_HIGH = 30
+VIX_EXTREME = 40
+
+TERM_DEEP_CONTANGO = 0.85
+TERM_CONTANGO_UPPER = 1.0
+TERM_SIGNIFICANT_BACKWARDATION = 1.10
+TERM_SEVERE_BACKWARDATION = 1.20
+
+ROC_PERIOD = 5
+ROC_SPIKE_THRESHOLD = 0.50  # 50% rise in 5 days
+
+TICKER_VIX = "^VIX"
+TICKER_VIX3M = "^VIX3M"
+TICKER_VIX9D = "^VIX9D"
+TICKER_SPY = "SPY"
+
+DATA_START_VIX = "2002-01-01"
+DATA_START_VIX3M = "2006-07-17"
+DATA_START_COMPOSITE = "2007-01-01"
+
+CACHE_TTL_MARKET = 3600       # 1 hour
+CACHE_TTL_BACKTEST = 86400    # 24 hours
+
+TRANSACTION_COST = 0.0005     # 0.05% round-trip
+
+SIGNALS = {
+    "INVEST": "Full invested — conditions normal",
+    "CAUTION": "Reduce risk slightly — elevated uncertainty",
+    "EXIT": "Go to cash — high risk of drawdown",
+    "BUY_THE_DIP": "Scale into positions — capitulation likely",
+}
