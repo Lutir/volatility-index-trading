@@ -1,0 +1,21 @@
+name: Daily VIX Signal Check
+
+on:
+  schedule:
+    - cron: '0 21 * * 1-5'  # 9 PM UTC = 4 PM ET (after market close), weekdays
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  check-signal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install yfinance pandas numpy requests
+      - name: Check VIX signal and notify
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python -m core.alerts
